@@ -131,6 +131,9 @@ export default {
         out.reply = guardReply(out.reply.trim());
         if (mode === "web") return json({ reply: out.reply });
         out.summary = guardReply(String(out.summary || ""));
+        // Test clients must always stay visibly marked.
+        const tagged = contents.some(m => m.role === "user" && /\[demo\]/i.test(m.parts[0].text));
+        if (tagged && out.name && !/\[demo\]/i.test(out.name)) out.name = "[Demo] " + out.name;
         return json(out);
       } catch (e) {
         console.log(`${model} failed: ${e.name} ${e.message}`);

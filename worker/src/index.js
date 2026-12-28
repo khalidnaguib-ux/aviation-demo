@@ -5,6 +5,9 @@ const MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-l
 const MODEL_TIMEOUT_MS = 15000;
 // If a model is slow, the next one starts alongside it and the first answer wins.
 const NEXT_MODEL_AFTER_MS = 4000;
+// The free AI is sometimes overloaded, so each model gets a second try before giving up.
+const ATTEMPTS = [...MODELS, ...MODELS];
+const RETRY_PAUSE_MS = 1000;
 const MAX_MESSAGES = 24;
 const MAX_CHARS = 1200;
 const TEAMS = ["Air traffic services", "Consultancy", "Training", "Engineering and support", "General"];
@@ -101,10 +104,10 @@ function firstAnswer(body, key) {
     let next = 0, running = 0, done = false, timer;
     const start = () => {
       clearTimeout(timer);
-      if (done || next >= MODELS.length) return;
-      const model = MODELS[next++];
+      if (done || next >= ATTEMPTS.length) return;
+      const model = ATTEMPTS[next++];
       running++;
-      if (next < MODELS.length) timer = setTimeout(start, NEXT_MODEL_AFTER_MS);
+      if (next < ATTEMPTS.length) timer = setTimeout(start, NEXT_MODEL_AFTER_MS);
       askModel(model, body, key).then(out => {
         if (done) return;
         done = true;
@@ -117,6 +120,7 @@ function firstAnswer(body, key) {
         console.log(`${model} failed: ${why}`);
         if (done) return;
         if (next < MODELS.length) start();
+        else if (next < ATTEMPTS.length) { clearTimeout(timer); timer = setTimeout(start, RETRY_PAUSE_MS); }
         else if (!running) { done = true; resolve({ out: null, tried }); }
       });
     };

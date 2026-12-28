@@ -49,6 +49,10 @@ const MONEY = /(?:AED|USD|EUR|GBP|SAR|EGP|Dhs?\.?|[$€£]|درهم|دولار|�
 
 // Safety net: a reply that still contains an amount of money never reaches the visitor.
 export function guardReply(text) {
+  text = text
+    .replace(/\s+(?:as soon as possible|very soon|very shortly|soon|shortly|immediately|right away)\b/gi, "")
+    .replace(/(^|[^@\w])gans\b(?!\.aero)/gi, "$1GANS")
+    .replace(/\batm\b/gi, "ATM");
   if (!MONEY.test(text)) return text;
   return /[\u0600-\u06FF]/.test(text)
     ? "سيرسل لك الفريق الرسوم مع التفاصيل."

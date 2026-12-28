@@ -1,0 +1,11 @@
+name = "aviation-demo"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# Settings and secrets added in the Cloudflare dashboard are kept on deploy.
+keep_vars = true
+
+[vars]
+ALLOWED_ORIGIN = "https://khalidnaguib-ux.github.io"
+# GEMINI_API_KEY is a Secret set in the Cloudflare dashboard. Never write it here.

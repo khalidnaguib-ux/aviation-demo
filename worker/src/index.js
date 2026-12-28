@@ -3,6 +3,8 @@ import { KNOWLEDGE } from "./knowledge.js";
 // Quick models first. "minimal" is the lowest thinking setting these accept.
 const MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
 const MODEL_TIMEOUT_MS = 15000;
+// If a model is slow, the next one starts alongside it and the first answer wins.
+const NEXT_MODEL_AFTER_MS = 4000;
 const MAX_MESSAGES = 24;
 const MAX_CHARS = 1200;
 const TEAMS = ["Air traffic services", "Consultancy", "Training", "Engineering and support", "General"];
@@ -93,6 +95,35 @@ async function askModel(model, body, key) {
   }
 }
 
+function firstAnswer(body, key) {
+  return new Promise(resolve => {
+    const tried = [];
+    let next = 0, running = 0, done = false, timer;
+    const start = () => {
+      clearTimeout(timer);
+      if (done || next >= MODELS.length) return;
+      const model = MODELS[next++];
+      running++;
+      if (next < MODELS.length) timer = setTimeout(start, NEXT_MODEL_AFTER_MS);
+      askModel(model, body, key).then(out => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve({ out, tried });
+      }, e => {
+        running--;
+        const why = e.name === "AbortError" ? "timeout" : e.message.slice(0, 80);
+        tried.push(`${model}: ${why}`);
+        console.log(`${model} failed: ${why}`);
+        if (done) return;
+        if (next < MODELS.length) start();
+        else if (!running) { done = true; resolve({ out: null, tried }); }
+      });
+    };
+    start();
+  });
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -129,20 +160,14 @@ export default {
       }
     };
 
-    for (const model of MODELS) {
-      try {
-        const out = await askModel(model, body, env.GEMINI_API_KEY);
-        out.reply = guardReply(out.reply.trim());
-        if (mode === "web") return json({ reply: out.reply });
-        out.summary = guardReply(String(out.summary || ""));
-        // Test clients must always stay visibly marked.
-        const tagged = contents.some(m => m.role === "user" && /\[demo\]/i.test(m.parts[0].text));
-        if (tagged && out.name && !/\[demo\]/i.test(out.name)) out.name = "[Demo] " + out.name;
-        return json(out);
-      } catch (e) {
-        console.log(`${model} failed: ${e.name} ${e.message}`);
-      }
-    }
-    return json({ error: "ai_unavailable" }, 502);
+    const { out, tried } = await firstAnswer(body, env.GEMINI_API_KEY);
+    if (!out) return json({ error: "ai_unavailable", tried }, 502);
+    out.reply = guardReply(out.reply.trim());
+    if (mode === "web") return json({ reply: out.reply });
+    out.summary = guardReply(String(out.summary || ""));
+    // Test clients must always stay visibly marked.
+    const tagged = contents.some(m => m.role === "user" && /\[demo\]/i.test(m.parts[0].text));
+    if (tagged && out.name && !/\[demo\]/i.test(out.name)) out.name = "[Demo] " + out.name;
+    return json(out);
   }
 };

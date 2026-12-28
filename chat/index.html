@@ -153,7 +153,7 @@ function draw(){
   if(load().length){var r=el("button","","Clear saved chats");r.type="button";r.style.cssText="border:1px solid var(--line);background:none;border-radius:20px;min-height:44px;padding:0 16px";r.onclick=function(){store([]);restart();draw();};b.appendChild(r);}
 }
 function restart(){msgs=[];client=null;busy=false;lock();$("log").textContent="";
-  $("log").appendChild(el("div","sys","Demo note: on WhatsApp the client's phone number is shared automatically. Made-up number for this demo: "+PHONE));bubble(false,HI);}
+  $("log").appendChild(el("div","sys","Demo note: on WhatsApp the client's phone number is shared automatically. Made-up number for this demo: "+PHONE+". Please use a made-up name and email too."));bubble(false,HI);}
 $("new").onclick=function(){restart();show("chat");};
 $("bar").onsubmit=function(e){e.preventDefault();send($("q").value);};
 var ns=document.querySelectorAll(".tabs button");for(var i=0;i<ns.length;i++)ns[i].onclick=function(){show(this.getAttribute("data-v"));};

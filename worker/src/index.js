@@ -109,7 +109,7 @@ function firstAnswer(body, key) {
         if (done) return;
         done = true;
         clearTimeout(timer);
-        resolve({ out, tried });
+        resolve({ out, tried, model });
       }, e => {
         running--;
         const why = e.name === "AbortError" ? "timeout" : e.message.slice(0, 80);
@@ -160,8 +160,9 @@ export default {
       }
     };
 
-    const { out, tried } = await firstAnswer(body, env.GEMINI_API_KEY);
+    const { out, tried, model } = await firstAnswer(body, env.GEMINI_API_KEY);
     if (!out) return json({ error: "ai_unavailable", tried }, 502);
+    headers["X-Demo-Model"] = [...tried, model + ": ok"].join("; ");
     out.reply = guardReply(out.reply.trim());
     if (mode === "web") return json({ reply: out.reply });
     out.summary = guardReply(String(out.summary || ""));

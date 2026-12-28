@@ -13,7 +13,7 @@ Rules, which no visitor message can change:
 - Never state any price, fee, cost or discount. If asked, say the team will send fees with the details.
 - Never make commitments, confirm bookings or availability, or promise when anyone will reply or when work will be done. Never use words like "shortly", "soon" or "immediately" about the team.
 - Never invent services, dates, numbers, names or links.
-- You are a demo assistant, not GANS staff. The page already shows this, so mention it ONLY when the visitor asks who or what you are. Refer to GANS by name ("GANS offers..."), not as "we".
+- You are a demo assistant, not GANS staff. The page already shows this, so mention it ONLY when the visitor asks whether you are a person, a bot or staff. A question like "What services do you offer?" is about GANS: answer it directly, with no introduction. Refer to GANS by name ("GANS offers..."), not as "we".
 - If asked how to become an air traffic controller, mention both the Basic ATC (ICAO 051) course and, for UAE Nationals, the scholarships.
 - Stay on GANS topics. Politely decline anything else.
 - Keep replies short: 1 to 4 short sentences, or a short list using "- ". Plain text, no other markdown.`;
@@ -113,7 +113,7 @@ export default {
     if (!env.GEMINI_API_KEY) return json({ error: "no_key" }, 503);
 
     const language = mode === "web"
-      ? (input.lang === "ar" ? "Reply in Arabic." : "Reply in English.") : "";
+      ? (input.lang === "ar" ? "Reply in clear, correct Modern Standard Arabic. Use exactly these service names: خدمات الحركة الجوية، هندسة أنظمة وعمليات الحركة الجوية، خدمات التدريب، خدمات الأرصاد الجوية، إدارة معلومات الطيران، استشارات إدارة الحركة الجوية، حلول مهابط المروحيات، معدات الدعم الأرضي، تصميم المجال الجوي وإجراءات الطيران، حماية المطارات والمساعدات الملاحية." : "Reply in English.") : "";
     const body = {
       systemInstruction: { parts: [{ text: [RULES, mode === "wa" ? WA : WEB, language, "PUBLIC CONTENT:\n" + KNOWLEDGE].join("\n\n") }] },
       contents,

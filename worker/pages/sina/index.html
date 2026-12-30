@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gangahoria · سينا مصر للأمن والحراسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#14213d;--mu:#5b6478;--ln:#e2e6ee;--ac:#103d33;--ac2:#1d7a63;--ok:#1f9d55;--bad:#d64545;--warn:#d08a00;--ds:#7b4fd0;--n:#2f6fdb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+.demo{background:#fff4d6;color:#6b4e00;font-size:12.5px;text-align:center;padding:5px 10px}
+header{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:14px 16px 12px}
+header .r1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:19px;font-weight:800}
+header .sub{font-size:13px;opacity:.9}
+header .ver{font-size:12px;background:rgba(255,255,255,.18);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.roles{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}
+.roles::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:6px 13px;white-space:nowrap;cursor:pointer;color:var(--tx)}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.rolebox{margin:6px 12px 0;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:13.5px;color:var(--mu)}
+.rolebox b{color:var(--tx)}
+main{padding:10px 12px 90px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px;position:relative}
+.card h2{margin:0 0 8px;font-size:16.5px}
+.card h3{margin:10px 0 6px;font-size:15px}
+.mu{color:var(--mu);font-size:13.5px}
+.i{position:absolute;top:10px;left:12px;width:24px;height:24px;border-radius:50%;border:none;background:#e7efff;color:var(--n);font-weight:800;cursor:pointer;font-size:14px}
+.info{display:none;background:#f2f6ff;border-radius:10px;padding:8px 10px;font-size:13px;color:#2b3a5c;margin:6px 0}
+.info.show{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f6f8fc;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
+.stat .n{font-size:26px;font-weight:800;line-height:1.2}
+.stat .l{font-size:12.5px;color:var(--mu)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.btn{border:none;background:var(--ac);color:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:700}
+.btn.ghost{background:#eef1f7;color:var(--tx)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:10px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ln);cursor:pointer}
+.steps li:last-child{border:none}
+.ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.steps li.done .ck{background:var(--ok);border-color:var(--ok)}
+.steps li.done span{color:var(--mu);text-decoration:line-through}
+.wrap{overflow-x:auto;border:1px solid var(--ln);border-radius:12px}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--ln);padding:6px 8px;text-align:center;white-space:nowrap;font-size:13px}
+th{background:#f6f8fc;font-weight:700}
+.mg td.nm,.mg th.nm{position:sticky;right:0;background:#fff;text-align:right;z-index:1;min-width:120px}
+.mg th.nm{background:#f6f8fc}
+.mg td.c{width:30px;min-width:30px;padding:4px 2px;cursor:pointer;font-weight:800}
+.mg th.td{background:#ffe9a8}
+.k-ن{background:#e3f5e9;color:#16723c}.k-ل{background:#e4ecff;color:#2450b8}.k-ت{background:#ece3ff;color:#6a3dc4}
+.k-ر{background:#fff3c4;color:#8a6500}.k-غ{background:#ffe0e0;color:#b42323}.k-م{background:#ffe9d6;color:#a65300}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:12.5px}
+.legend span{border-radius:8px;padding:2px 8px}
+.sv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.sv .who{min-width:0}
+.sv .who b{display:block;font-size:14px}
+.seg{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:none;background:#fff;padding:6px 9px;cursor:pointer;font-size:13px}
+.seg button.on.p{background:var(--ok);color:#fff}.seg button.on.a{background:var(--bad);color:#fff}.seg button.on.v{background:var(--warn);color:#fff}
+select{border:1px solid var(--ln);border-radius:8px;padding:4px 6px;background:#fff;max-width:130px}
+input[type=number],input[type=text]{border:1px solid var(--ln);border-radius:8px;padding:6px 8px;width:100%}
+textarea{width:100%;border:1px solid var(--ln);border-radius:10px;padding:10px;min-height:170px;direction:rtl;background:#fbfcff}
+.wa{background:#e7ffdb;border-radius:12px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px;border:1px solid #c9efb5}
+.paper{background:#fff;border:1px solid #cfd5e2;border-radius:6px;padding:22px 20px;font-size:14px;line-height:2}
+.paper h4{text-align:center;margin:0 0 10px;font-size:17px;text-decoration:underline}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12.5px;background:#eef1f7}
+.big{font-size:30px;font-weight:800;color:var(--ac)}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--ln);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:none;background:none;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--mu);cursor:pointer;padding:2px 4px;min-width:52px}
+nav button .ic{font-size:19px;line-height:1.2}
+nav button.on{color:var(--ac);font-weight:700}
+nav button.hid{display:none}
+.sheet{position:fixed;inset:0;background:rgba(10,20,40,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.show{display:flex}
+.sheet .in{background:#fff;width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.who-t td,.who-t th{white-space:normal;text-align:right;vertical-align:top;font-size:13px}
+.qr{display:flex;justify-content:center;padding:8px}
+.idc{border:2px solid var(--ac);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;max-width:360px;margin:0 auto}
+.foot{text-align:center;color:var(--mu);font-size:12px;margin:18px 0 0}
+@media print{header,.roles,.rolebox,nav,.demo,.noprint,.i{display:none!important}main{padding:0}.card{border:none}}
+</style>
+</head>
+<body>
+<div class="demo">عرض تجريبي ببيانات افتراضية، صُمم خصيصاً لـ سينا مصر للأمن والحراسة. ليس تطبيقاً رسمياً للشركة، ولا يُحفظ فيه أي شيء.</div>
+<header>
+  <div class="r1"><h1>Gangahoria · سينا مصر للأمن والحراسة</h1><span class="ver">الإصدار ٢٧٣</span></div>
+  <div class="sub" id="hsub"></div>
+</header>
+<div class="roles" id="roles"></div>
+<div class="rolebox" id="rolebox"></div>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="sheet" id="sheet"><div class="in" id="shin"></div></div>
+<script>
+var CFG={"coAr": "سينا مصر للأمن والحراسة", "guardNet": 5500, "supNet": 7500, "bSites": 8, "bGuards": 200, "ownerLine": "من الدفاتر الورقية إلى كشف واحد", "ownerNote": "ما يُكتب اليوم في دفاتر الحضور والتسليم يصبح كشفاً واحداً يُطبع آخر الشهر، وغرفة العمليات ترى نفس الأرقام التي يراها مدير الموقع.", "sites": [{"name": "موقع كمبوند سكني", "kind": "التجمع الخامس", "cD": 7, "cN": 8, "posts": ["البوابة الرئيسية", "البوابة الخلفية", "دورية داخلية", "الجراج"], "sup": ["حسام محمود عبد الرحمن", "عماد محمود عثمان"], "guards": ["حمدي عبد الله الجندي", "أحمد أشرف زكي", "خالد طارق رمضان", "ياسر عادل عثمان", "حسن ياسر مرسي", "هاني عبد الله الجندي", "محمود مجدي الشافعي", "شريف حمدي الشافعي", "علي أشرف بكر", "ممدوح إسلام شحاتة", "هاني عصام الدسوقي", "نادر محمد عبد الفتاح", "يوسف حسن سليمان", "سعيد سعيد بكر", "عبد الله حسن منصور", "محمد حسن رمضان", "سامح محمود شحاتة"]}, {"name": "موقع مقر شركة", "kind": "وسط البلد", "cD": 4, "cN": 3, "posts": ["الاستقبال", "المدخل", "الجراج"], "sup": ["خالد يوسف بكر", "علي يوسف زكي"], "guards": ["سعيد سعيد شحاتة", "سامح سامح حجازي", "ممدوح حمدي سليمان", "فتحي سعيد زكي", "حسن هاني منصور", "حسام عادل عبد الرحمن", "أحمد ياسر شحاتة", "سامح مجدي عبد العزيز", "ممدوح جمال سالم"]}, {"name": "موقع مصنع", "kind": "العاشر من رمضان", "cD": 6, "cN": 6, "posts": ["البوابة الرئيسية", "المخازن", "السور", "الميزان"], "sup": ["خالد عمرو مرسي", "ياسر سيد حجازي"], "guards": ["طارق كريم قاسم", "مجدي عادل سليمان", "علي حسن مرسي", "محمد سامح المصري", "محمد عادل المصري", "حسام محمد حسين", "حمدي سيد عثمان", "كريم ممدوح الشافعي", "سيد رامي النجار", "أشرف عادل عثمان", "محمد إبراهيم شحاتة", "صلاح رامي المصري", "أشرف أحمد الشافعي", "هاني شريف الشافعي"]}]};
+var CODES={"ن":"وردية نهارية","ل":"وردية ليلية","ت":"تطبيق (ورديتان)","ر":"راحة","غ":"غياب","م":"مرضي"};
+var ORDER=["","ن","ل","ت","ر","غ","م"];
+var AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+var DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* period 26 Dec 2026 to 25 Jan 2027, today clamped inside it */
+var P0=new Date(2026,11,26),DAYS=[];for(var i=0;i<31;i++){var d=new Date(P0);d.setDate(26+i);DAYS.push(d)}
+var now=new Date();now=new Date(now.getTime()-8*3600e3);
+var TI=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-P0)/864e5);if(TI<5)TI=5;if(TI>30)TI=30;
+function dstr(d){return AR(d.getDate())+"/"+AR(d.getMonth()+1)+"/"+AR(d.getFullYear())}
+
+/* sample people */
+var S={site:0,role:"mgr",tab:"today",sites:[]};
+function seed(n){var x=Math.sin(n)*10000;return x-Math.floor(x)}
+CFG.sites.forEach(function(st,si){
+  var ppl=[];
+  st.sup.forEach(function(nm,k){ppl.push({nm:nm,code:"ف-"+(100+si*40+k),job:"مشرف",sh:k%2?"ل":"ن",net:CFG.supNet})});
+  st.guards.forEach(function(nm,k){ppl.push({nm:nm,code:"ف-"+(110+si*40+k),job:"فرد",sh:k<=st.cD?"ن":"ل",net:CFG.guardNet,post:st.posts[k%st.posts.length]})});
+  ppl.forEach(function(p,pi){p.c=[];for(var di=0;di<31;di++){var c="";if(di<TI){var r=seed(si*997+pi*131+di*7+3);
+      if(r<.12)c="ر";else if(r<.15)c="غ";else if(r<.17)c="م";else if(r<.21&&p.job=="فرد")c="ت";else c=p.sh}
+      p.c.push(c)}});
+  S.sites.push({st:st,ppl:ppl,steps:{},sent:{},memos:[]});
+});
+function site(){return S.sites[S.site]}
+function guards(sh){return site().ppl.filter(function(p){return p.job=="فرد"})}
+
+/* roles: who watches what */
+var ROLES=[
+ {id:"guard",t:"الفرد",tabs:["me"],d:"<b>الفرد</b> لا يحتاج تطبيقاً ولا هاتفاً ذكياً. معه كارت QR باسمه وكوده، ويُسجَّل حضوره عن طريق المشرف."},
+ {id:"sup",t:"المشرف",tabs:["form","me"],d:"<b>المشرف</b> يرى فقط نموذج التمام لورديته: يحدد الحاضر والغائب والراحة ونقطة كل فرد، ثم يرسل رسالة واتساب جاهزة. لا يرى المرتبات ولا الكشوف ولا التطبيق نفسه."},
+ {id:"mgr",t:"مدير الموقع",tabs:["today","form","month","forms","pay","reports"],d:"<b>مدير الموقع</b> يرى كل شيء لموقعه: يعتمد التمام، ويتابع العجز، ويكتب المذكرات، ويحسب المستحقات آخر الشهر."},
+ {id:"ops",t:"مدير العمليات",tabs:["today","month","reports","perf"],d:"<b>مدير العمليات</b> يستلم التمام اليومي والعجز عن التعاقد لكل موقع، وكشف نهاية الشهر وملف أداء أي فرد، بدون أن يدخل في التفاصيل اليومية."},
+ {id:"owner",t:"صاحب الشركة",tabs:["owner","benefit","who"],d:"<b>صاحب الشركة</b> يرى الصورة كاملة: تغطية التعاقد في كل موقع، الغياب، الجزاءات، والوقت والمال الذي يوفره النظام."}
+];
+var TABS={today:["اليوم","🏠"],form:["نموذج المشرف","📝"],month:["كشف الشهر","🗓"],forms:["المذكرات","📄"],pay:["المستحقات","💰"],reports:["التقارير","📊"],perf:["ملف الأداء","📁"],me:["كارتي","🪪"],owner:["الشركة","🏢"],benefit:["التوفير","⏱"],who:["من يرى ماذا","👁"]};
+function roleObj(){return ROLES.filter(function(r){return r.id==S.role})[0]}
+
+function drawRoles(){
+  $("roles").innerHTML=ROLES.map(function(r){return '<button class="chip'+(r.id==S.role?' on':'')+'" data-r="'+r.id+'">'+r.t+'</button>'}).join("")+
+   (S.sites.length>1?'<select id="sitesel" style="max-width:none;border-radius:20px;padding:5px 10px">'+S.sites.map(function(s,i){return '<option value="'+i+'"'+(i==S.site?' selected':'')+'>'+esc(s.st.name)+'</option>'}).join("")+'</select>':'');
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){S.role=b.dataset.r;S.tab=roleObj().tabs[0];draw()}});
+  var ss=$("sitesel");if(ss)ss.onchange=function(){S.site=+ss.value;draw()};
+  $("rolebox").innerHTML="أنت الآن: "+roleObj().d+' <span class="mu">(اختر دوراً آخر من الأعلى لترى ما يراه)</span>';
+}
+function drawNav(){
+  var tabs=roleObj().tabs;
+  $("nav").innerHTML=tabs.map(function(t){return '<button data-t="'+t+'" class="'+(t==S.tab?'on':'')+'"><span class="ic">'+TABS[t][1]+'</span>'+TABS[t][0]+'</button>'}).join("");
+  Array.prototype.forEach.call($("nav").children,function(b){b.onclick=function(){S.tab=b.dataset.t;draw();scrollTo(0,0)}});
+}
+function info(t){return '<button class="i" onclick="this.parentNode.querySelector(\'.info\').classList.toggle(\'show\')">ⓘ</button><div class="info">'+t+'</div>'}
+function sheet(h){$("shin").innerHTML=h+'<div style="margin-top:12px"><button class="btn ghost" onclick="closeSheet()">إغلاق</button></div>';$("sheet").classList.add("show")}
+function closeSheet(){$("sheet").classList.remove("show")}
+$("sheet").onclick=function(e){if(e.target.id=="sheet")closeSheet()};
+
+/* counts */
+function onShift(sh,di){return site().ppl.filter(function(p){var c=p.c[di];return p.job=="فرد"&&(c==sh||c=="ت")})}
+function supOn(sh,di){return site().ppl.filter(function(p){return p.job=="مشرف"&&p.c[di]==sh})}
+function codeList(sh,di){var o={};site().ppl.forEach(function(p){if(p.job!="فرد"||p.sh!=sh)return;var c=p.c[di];if(c&&c!="ن"&&c!="ل"&&c!="ت")o[c]=(o[c]||[]).concat(p.nm)});return o}
+
+function vToday(){
+  var s=site(),st=s.st,di=TI,h="";
+  h+='<div class="card">'+info("هذه الشاشة تفتح أولاً كل صباح. الأرقام تُحسب من نموذج المشرف بعد اعتماده، والعجز يُحسب من القوة التعاقدية المسجلة لكل وردية.")+'<h2>'+DN[DAYS[di].getDay()]+' '+dstr(DAYS[di])+'</h2><div class="mu">'+esc(st.name)+' · '+esc(st.kind)+'</div></div>';
+  [["ن","الوردية النهارية",st.cD],["ل","الوردية الليلية",st.cN]].forEach(function(x){
+    var on=onShift(x[0],di),gap=x[2]-on.length,cl=codeList(x[0],di),sup=supOn(x[0],di);
+    var filled=site().ppl.some(function(p){return p.c[di]});
+    h+='<div class="card"><h2>'+x[1]+'</h2>';
+    if(!on.length&&!filled){h+='<div class="mu">لم يصل تمام هذه الوردية بعد. افتح "نموذج المشرف" وأرسل التمام لترى الأرقام هنا.</div>'}
+    h+='<div class="grid2" style="margin-top:6px"><div class="stat" onclick="names(\''+x[0]+'\')"><div class="n ok">'+AR(on.length)+'</div><div class="l">أفراد على الأرض</div></div>'+
+       '<div class="stat"><div class="n">'+AR(x[2])+'</div><div class="l">القوة التعاقدية</div></div>'+
+       '<div class="stat"><div class="n '+(gap>0?'bad':'ok')+'">'+AR(Math.max(gap,0))+'</div><div class="l">'+(gap>0?'العجز':'لا يوجد عجز')+'</div></div>'+
+       '<div class="stat"><div class="n">'+AR(sup.length)+'</div><div class="l">مشرف الوردية</div></div></div>';
+    var ks=Object.keys(cl);if(ks.length)h+='<div class="legend" style="margin-top:10px">'+ks.map(function(k){return '<span class="k-'+k+'">'+CODES[k]+': '+AR(cl[k].length)+'</span>'}).join("")+'</div>';
+    h+='</div>';
+  });
+  var STEPS=["استلام تمام المشرف (واتساب)","مراجعة الأسماء والنقاط واعتمادها","إرسال التمام اليومي للإدارة","مراجعة العجز وطلب بدلاء","كتابة مذكرات اليوم وإرسالها","المتابعة مع المواقع"];
+  h+='<div class="card">'+info("خطوات بداية كل وردية بالترتيب. كل خطوة تُعلَّم عند إنجازها، وأي خطوة لم تُنجز تظهر في تنبيه المساعد حتى تُغلق.")+'<h2>خطوات بداية الوردية</h2><ul class="steps">'+STEPS.map(function(t,i){var k=di+"-"+i;return '<li class="'+(s.steps[k]?'done':'')+'" onclick="stp(\''+k+'\')"><div class="ck">'+(s.steps[k]?'✓':'')+'</div><span>'+t+'</span></li>'}).join("")+'</ul></div>';
+  var miss=[];s.ppl.forEach(function(p){var a=0;for(var j=di-1;j>=0&&p.c[j]=="غ";j--)a++;if(a>=2)miss.push(p.nm+" غائب "+AR(a)+" أيام متتالية")});
+  h+='<div class="card"><h2>تنبيهات المساعد</h2><div class="mu">'+(miss.length?miss.map(esc).join("<br>"):"لا توجد غيابات متتالية اليوم.")+'<br>تذكير: كشف الشهر يُقفل يوم ٢٥، وتُرسل التقارير للإدارة يوم ٢٦.</div></div>';
+  return h;
+}
+function stp(k){site().steps[k]=!site().steps[k];draw()}
+function names(sh){var on=onShift(sh,TI);sheet('<h2>'+(sh=="ن"?"الوردية النهارية":"الوردية الليلية")+': '+AR(on.length)+' فرد</h2>'+(on.length?on.map(function(p,i){return '<div class="sv"><div class="who"><b>'+AR(i+1)+'. '+esc(p.nm)+'</b><span class="mu">'+esc(p.code)+(p.c[TI]=="ت"?" · تطبيق":"")+'</span></div><span class="pill">'+esc(p.post||"")+'</span></div>'}).join(""):'<div class="mu">لا أحد بعد.</div>'))}
+
+/* supervisor form */
+var F={sh:"ن",m:{}};
+function vForm(){
+  var s=site(),list=s.ppl.filter(function(p){return p.job=="فرد"&&p.sh==F.sh});
+  var h='<div class="card">'+info("هذا ما يراه المشرف فقط، على رابط يفتح من واتساب بدون تسجيل دخول وبدون أي بيانات أخرى. يمكن بدلاً منه أن يمسح كارت QR الخاص بكل فرد عن طريق بوت، فيُقترح الحضور ونقطته ويُعتمد من مدير الموقع.")+'<h2>نموذج تمام المشرف</h2><div class="row"><span class="mu">الوردية:</span><div class="seg"><button class="'+(F.sh=="ن"?'on p':'')+'" onclick="F.sh=\'ن\';F.m={};draw()">نهارية</button><button class="'+(F.sh=="ل"?'on p':'')+'" onclick="F.sh=\'ل\';F.m={};draw()">ليلية</button></div></div>';
+  list.forEach(function(p,i){var m=F.m[i]||(F.m[i]={st:i==list.length-1?"v":"p",post:p.post});
+    h+='<div class="sv"><div class="who"><b>'+esc(p.nm)+'</b><select onchange="F.m['+i+'].post=this.value">'+s.st.posts.map(function(x){return '<option'+(x==m.post?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'</select></div><div class="seg"><button class="'+(m.st=="p"?'on p':'')+'" onclick="F.m['+i+'].st=\'p\';draw()">حاضر</button><button class="'+(m.st=="a"?'on a':'')+'" onclick="F.m['+i+'].st=\'a\';draw()">غائب</button><button class="'+(m.st=="v"?'on v':'')+'" onclick="F.m['+i+'].st=\'v\';draw()">راحة</button></div></div>'});
+  h+='<h3>الرسالة الجاهزة لواتساب</h3><div class="wa" id="wa">'+esc(formMsg(list))+'</div><div class="row" style="margin-top:10px"><button class="btn" onclick="sendForm()">أرسل التمام</button><span class="mu">في العرض: يُكتب التمام مباشرة في كشف اليوم.</span></div></div>';
+  return h;
+}
+function formMsg(list){var s=site(),p=[],a=[],v=[];list.forEach(function(x,i){var m=F.m[i]||{st:i==list.length-1?"v":"p",post:x.post};if(m.st=="p")p.push(x.nm+" : "+m.post);else if(m.st=="a")a.push(x.nm);else v.push(x.nm)});
+  return "تمام "+(F.sh=="ن"?"الوردية النهارية":"الوردية الليلية")+"\n"+DN[DAYS[TI].getDay()]+" "+dstr(DAYS[TI])+"\nالموقع: "+s.st.name+"\n\nالحاضرون ("+AR(p.length)+"):\n"+p.map(function(t,i){return AR(i+1)+". "+t}).join("\n")+(a.length?"\n\nالغياب ("+AR(a.length)+"):\n"+a.join("\n"):"")+(v.length?"\n\nالراحات ("+AR(v.length)+"):\n"+v.join("\n"):"")+"\n\nالإجمالي: "+AR(list.length)}
+function sendForm(){var s=site(),list=s.ppl.filter(function(p){return p.job=="فرد"&&p.sh==F.sh});list.forEach(function(p,i){var m=F.m[i]||{st:i==list.length-1?"v":"p",post:p.post};p.post=m.post;p.c[TI]=m.st=="p"?F.sh:(m.st=="a"?"غ":"ر")});
+  s.ppl.forEach(function(p){if(p.job=="مشرف"&&p.sh==F.sh)p.c[TI]=F.sh});s.steps[TI+"-0"]=true;s.sent[F.sh]=true;
+  sheet('<h2>وصل التمام ✓</h2><div class="mu">اعتمده مدير الموقع، فامتلأ كشف اليوم وتحدّثت أرقام الوردية والعجز. اختر "مدير الموقع" ثم "اليوم" لترى النتيجة.</div>')}
+
+/* month grid */
+function vMonth(){
+  var s=site(),h='<div class="card">'+info("كشف الشهر من ٢٦ إلى ٢٥. اضغط أي خانة لتغيير الرمز وترى المجاميع تتغير فوراً. الأيام القادمة يمكن تخطيطها (راحة مخططة مثلاً) بدون أن تؤثر قبل يومها.")+'<h2>كشف الشهر</h2><div class="mu">'+dstr(DAYS[0])+' إلى '+dstr(DAYS[30])+'</div><div class="legend">'+Object.keys(CODES).map(function(k){return '<span class="k-'+k+'">'+k+' '+CODES[k]+'</span>'}).join("")+'</div>';
+  h+='<div class="wrap"><table class="mg"><tr><th class="nm">الاسم</th>'+DAYS.map(function(d,i){return '<th class="'+(i==TI?'td':'')+'">'+AR(d.getDate())+'</th>'}).join("")+'<th>حضور</th><th>ت</th><th>ر</th><th>غ</th></tr>';
+  s.ppl.forEach(function(p,pi){var t=tot(p);h+='<tr><td class="nm"><b>'+esc(p.nm)+'</b><br><span class="mu">'+esc(p.job)+'</span></td>'+p.c.map(function(c,di){return '<td class="c k-'+c+'" onclick="cyc('+pi+','+di+')">'+c+'</td>'}).join("")+'<td>'+AR(t.w)+'</td><td>'+AR(t.ds)+'</td><td>'+AR(t.v)+'</td><td class="'+(t.a?'bad':'')+'">'+AR(t.a)+'</td></tr>'});
+  h+='</table></div><div class="row noprint" style="margin-top:10px"><button class="btn ghost" onclick="print()">طباعة / PDF</button></div></div>';
+  return h;
+}
+function cyc(pi,di){var p=site().ppl[pi],k=ORDER.indexOf(p.c[di]);p.c[di]=ORDER[(k+1)%ORDER.length];draw()}
+function tot(p){var o={w:0,ds:0,v:0,a:0,z:0};p.c.forEach(function(c){if(c=="ن"||c=="ل")o.w++;if(c=="ت"){o.w++;o.ds++}if(c=="ر")o.v++;if(c=="غ")o.a++;if(c=="م")o.z++});return o}
+
+/* pay */
+function pay(p){var t=tot(p),u=p.net/30,earn=(t.w+Math.min(t.v,5)+t.z*.75)*u,ex=t.ds*u*1.5,ded=t.a*u,pen=(p.pen||0)*u;return{t:t,u:u,earn:earn,ex:ex,ded:ded,pen:pen,net:Math.max(0,earn+ex-ded-pen)}}
+function money(x){return AR(Math.round(x).toLocaleString("en-US"))+" ج"}
+function vPay(){
+  var s=site(),h='<div class="card">'+info("القواعد هنا افتراضية للعرض فقط: قيمة اليوم = الراتب ÷ ٣٠، الراحة مدفوعة حتى ٥ أيام، المرضي ٧٥٪، يوم التطبيق بيوم ونصف، الغياب يُخصم منه يوم جزاء إضافي، وجزاء المذكرة الموقعة يُخصم تلقائياً. كل قاعدة تُضبط على لائحة شركتكم.")+'<h2>المستحقات حتى اليوم</h2><div class="mu">تُحسب من كشف الشهر مباشرة، بدون آلة حاسبة ولا شيت.</div></div>';
+  var all=0;
+  h+='<div class="card"><div class="wrap"><table><tr><th style="text-align:right">الاسم</th><th>الراتب</th><th>أيام</th><th>تطبيق</th><th>خصم غياب</th><th>جزاءات</th><th>الصافي</th></tr>';
+  s.ppl.forEach(function(p){var r=pay(p);all+=r.net;h+='<tr><td style="text-align:right">'+esc(p.nm)+'</td><td>'+money(p.net)+'</td><td>'+AR(r.t.w)+'</td><td>'+money(r.ex)+'</td><td class="bad">'+money(r.ded)+'</td><td class="bad">'+money(r.pen)+'</td><td><b>'+money(r.net)+'</b></td></tr>'});
+  h+='<tr><th style="text-align:right">الإجمالي</th><th colspan="5"></th><th>'+money(all)+'</th></tr></table></div></div>';
+  return h;
+}
+
+/* forms */
+function vForms(){
+  var s=site(),abs=[];s.ppl.forEach(function(p,pi){p.c.forEach(function(c,di){if(c=="غ"&&di<=TI)abs.push([pi,di])})});
+  var h='<div class="card">'+info("كل غياب في الكشف يقترح مذكرة جزاء جاهزة بالاسم والكود والتاريخ. بعد التوقيع تُحفظ في ملف الفرد ويُخصم الجزاء من مستحقاته تلقائياً.")+'<h2>مذكرات مقترحة من الكشف</h2>';
+  if(!abs.length)h+='<div class="mu">لا يوجد غياب هذا الشهر.</div>';
+  abs.slice(-6).reverse().forEach(function(x){var p=s.ppl[x[0]],k=x[0]+"-"+x[1],done=s.memos.indexOf(k)>=0;
+    h+='<div class="sv"><div class="who"><b>'+esc(p.nm)+'</b><span class="mu">غياب يوم '+dstr(DAYS[x[1]])+'</span></div>'+(done?'<span class="pill ok">موقعة ✓</span>':'<button class="btn sm" onclick="memo('+x[0]+','+x[1]+')">مذكرة جزاء</button>')+'</div>'});
+  h+='</div><div class="card"><h2>نماذج أخرى</h2><div class="mu">مذكرة حرة للإدارة، استقالة، العدول عن الاستقالة، استبعاد بناءً على طلب العميل، صيانة معدات الموقع، مذكرة العجز عن التعاقد. كلها بالعربية وجاهزة للطباعة بتوقيع محفوظ.</div></div>';
+  return h;
+}
+function memo(pi,di){var s=site(),p=s.ppl[pi];
+  sheet('<div class="paper"><h4>مذكرة جزاء</h4>السيد / مدير العمليات<br>تحية طيبة وبعد،<br>نحيط سيادتكم علماً بأن الفرد / <b>'+esc(p.nm)+'</b> كود ('+esc(p.code)+') بموقع '+esc(s.st.name)+' قد تغيب عن العمل يوم '+DN[DAYS[di].getDay()]+' '+dstr(DAYS[di])+' بدون إذن مسبق.<br>نرجو التكرم بالموافقة على توقيع جزاء <b>خصم يوم</b>.<br><br>وتفضلوا بقبول فائق الاحترام،<br>مدير الموقع<div style="margin-top:8px;font-family:cursive;font-size:20px;color:#1d3c8f">توقيع محفوظ</div></div><div class="row" style="margin-top:10px"><button class="btn" onclick="signMemo('+pi+','+di+')">اعتماد وحفظ في ملفه</button><button class="btn ghost" onclick="print()">طباعة</button></div>')}
+function signMemo(pi,di){var s=site(),k=pi+"-"+di;if(s.memos.indexOf(k)<0){s.memos.push(k);s.ppl[pi].pen=(s.ppl[pi].pen||0)+1}closeSheet();draw()}
+
+/* reports */
+function vReports(){
+  var s=site(),st=s.st,h='<div class="card">'+info("تقرير التمام يُكتب تلقائياً من الكشف المعتمد بصيغة الإدارة، ويُرسل بضغطة. ولا يتغير بعد إرساله، فتتطابق أرقام آخر الشهر مع ما أُرسل يومياً.")+'<h2>تقرير التمام اليومي</h2><textarea readonly>'+esc(dailyRep())+'</textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="cp()">نسخ</button></div></div>';
+  var d=0,n=0,cd=0,cn=0;for(var i=0;i<=TI;i++){d+=onShift("ن",i).length;n+=onShift("ل",i).length;cd+=st.cD;cn+=st.cN}
+  h+='<div class="card">'+info("ملخص الشهر حتى اليوم: مجموع الأفراد على الأرض مقابل القوة التعاقدية، يوماً بيوم. هذا هو الرقم الذي تراجعه الإدارة مع العميل آخر الشهر.")+'<h2>تغطية التعاقد هذا الشهر</h2><div class="grid2"><div class="stat"><div class="n">'+AR(Math.round(d*100/cd))+'٪</div><div class="l">نهاري ('+AR(d)+' من '+AR(cd)+')</div></div><div class="stat"><div class="n">'+AR(Math.round(n*100/cn))+'٪</div><div class="l">ليلي ('+AR(n)+' من '+AR(cn)+')</div></div></div><div class="row" style="margin-top:10px"><button class="btn ghost" onclick="S.tab=\'month\';S.role=\'mgr\';draw()">كشف نهاية الشهر بصيغة الشركة</button></div></div>';
+  return h;
+}
+function dailyRep(){var s=site(),st=s.st,t="التمام اليومي\n"+DN[DAYS[TI].getDay()]+" "+dstr(DAYS[TI])+"\nالموقع: "+st.name+"\n";
+  [["ن","الوردية النهارية",st.cD],["ل","الوردية الليلية",st.cN]].forEach(function(x){var on=onShift(x[0],TI),cl=codeList(x[0],TI),gap=x[2]-on.length,sp=supOn(x[0],TI);
+    t+="\n"+x[1]+"\nالمشرف: "+(sp[0]?sp[0].nm:"غير محدد")+"\nالقوة: "+AR(x[2])+" | على الأرض: "+AR(on.length)+" | "+(gap>0?"العجز: "+AR(gap):"لا يوجد عجز")+"\n";
+    on.forEach(function(p,i){t+=AR(i+1)+". "+p.nm+" : "+(p.post||"")+(p.c[TI]=="ت"?" (تطبيق)":"")+"\n"});
+    Object.keys(cl).forEach(function(k){t+=CODES[k]+": "+cl[k].join("، ")+"\n"})});return t}
+function cp(){var t=dailyRep();try{navigator.clipboard.writeText(t)}catch(e){}sheet('<h2>تم النسخ ✓</h2><div class="mu">يُلصق في واتساب أو البريد للإدارة.</div>')}
+
+/* performance file */
+var PF=0;
+function vPerf(){var s=site(),p=s.ppl[PF],t=tot(p),r=pay(p);
+  var h='<div class="card">'+info("ملف الأداء لكل فرد منذ تعيينه: الحضور شهراً بشهر، الغياب، الجزاءات والمذكرات، في سطور قصيرة وملخص من سطر واحد. يُطبع PDF عند الترقية أو التجديد أو الاستبعاد.")+'<h2>ملف الأداء</h2><select style="max-width:none;width:100%" onchange="PF=+this.value;draw()">'+s.ppl.map(function(x,i){return '<option value="'+i+'"'+(i==PF?' selected':'')+'>'+esc(x.nm)+' · '+esc(x.job)+'</option>'}).join("")+'</select></div>';
+  h+='<div class="card paper" style="line-height:1.9"><h4>ملف الأداء</h4><b>'+esc(p.nm)+'</b> · كود '+esc(p.code)+' · '+esc(p.job)+' · '+esc(s.st.name)+'<br>الشهر الحالي: حضور '+AR(t.w)+' · تطبيق '+AR(t.ds)+' · راحة '+AR(t.v)+' · غياب '+AR(t.a)+' · جزاءات '+AR(p.pen||0)+'<br>الشهر السابق: حضور ٢٨ · غياب ٠ · جزاءات ٠<br>قبل شهرين: حضور ٢٦ · غياب ١ · جزاءات ١<br><br><b>الملخص:</b> '+(t.a>1?'غياب متكرر هذا الشهر يحتاج متابعة.':(t.ds>2?'ملتزم ويغطي العجز بالتطبيق عند الحاجة.':'ملتزم بالحضور بدون ملاحظات.'))+'</div><div class="row noprint"><button class="btn ghost" onclick="print()">طباعة / PDF</button></div>';
+  return h}
+
+/* guard card */
+function vMe(){var p=site().ppl.filter(function(x){return x.job=="فرد"})[0];
+  setTimeout(function(){var el=$("qrbox");if(el&&window.QRCode){el.innerHTML="";new QRCode(el,{text:"GANGAHORIA-DEMO|"+p.code,width:120,height:120})}},0);
+  return '<div class="card">'+info("كارت شخصي مطبوع لكل فرد ومشرف. يبقى معه حتى لو انتقل بين الوردية النهارية والليلية، لأن الكارت للشخص وليس للوردية.")+'<h2>كارت الفرد</h2><div class="idc"><div id="qrbox" class="qr"></div><div><b>'+esc(p.nm)+'</b><br>كود '+esc(p.code)+'<br>'+esc(p.job)+'<br><span class="mu">'+esc(CFG.coAr)+'<br>'+esc(site().st.name)+'</span></div></div><div class="mu" style="margin-top:10px">المشرف يمسح الكارت، يختار النقطة، ويُقترح الحضور لمدير الموقع ليعتمده. لا تطبيق على هاتف الفرد ولا كلمة مرور.</div></div>';
+}
+
+/* owner */
+function vOwner(){
+  var h='<div class="card">'+info("هذه نظرة صاحب الشركة: كل موقع بأرقامه اليوم وتغطيته هذا الشهر، من نفس البيانات التي يعتمدها مديرو المواقع. لا أحد يكتب تقريراً منفصلاً.")+'<h2>كل المواقع اليوم</h2><div class="wrap"><table><tr><th style="text-align:right">الموقع</th><th>نهاري</th><th>ليلي</th><th>العجز</th><th>غياب الشهر</th></tr>';
+  var keep=S.site;S.sites.forEach(function(s,i){S.site=i;var d=onShift("ن",TI-1).length,n=onShift("ل",TI-1).length,gap=Math.max(0,s.st.cD-d)+Math.max(0,s.st.cN-n),a=0;s.ppl.forEach(function(p){a+=tot(p).a});
+    h+='<tr><td style="text-align:right">'+esc(s.st.name)+'<br><span class="mu">'+esc(s.st.kind)+'</span></td><td>'+AR(d)+'/'+AR(s.st.cD)+'</td><td>'+AR(n)+'/'+AR(s.st.cN)+'</td><td class="'+(gap?'bad':'ok')+'">'+AR(gap)+'</td><td>'+AR(a)+'</td></tr>'});S.site=keep;
+  h+='</table></div><div class="mu" style="margin-top:6px">أرقام أمس بعد اعتماد الورديتين.</div></div>';
+  h+='<div class="card"><h2>'+esc(CFG.ownerLine)+'</h2><div class="mu">'+esc(CFG.ownerNote)+'</div></div>';
+  return h}
+
+/* benefit */
+var B={sites:CFG.bSites,guards:CFG.bGuards};
+function vBenefit(){
+  var s=B.sites,g=B.guards,rows=[
+    ["كتابة التمام اليومي وإرساله",2*30*20*s,2*30*3*s],
+    ["تجميع كشف الشهر وحساب المستحقات",s*10*60,s*60],
+    ["كتابة مذكرات الجزاء والنماذج",Math.round(g*0.3)*20,Math.round(g*0.3)*3],
+    ["حصر العجز ومراجعته مع العميل",s*30*10,s*30],
+    ["مراجعة أخطاء الأرقام وتصحيحها آخر الشهر",s*4*60,s*30]];
+  var a=0,b=0;rows.forEach(function(r){a+=r[1];b+=r[2]});var saved=(a-b)/60;
+  var h='<div class="card">'+info("التقديرات مبنية على دقائق تقريبية لكل مهمة، ويمكن تعديل عدد المواقع والأفراد. الأرقام الحقيقية تُقاس معكم أثناء فترة التجربة.")+'<h2>كم ساعة يوفرها النظام شهرياً؟</h2><div class="grid2"><label class="mu">عدد المواقع<input type="number" min="1" value="'+s+'" onchange="B.sites=Math.max(1,+this.value||1);draw()"></label><label class="mu">عدد الأفراد<input type="number" min="1" value="'+g+'" onchange="B.guards=Math.max(1,+this.value||1);draw()"></label></div>';
+  h+='<div class="wrap" style="margin-top:10px"><table><tr><th style="text-align:right">المهمة</th><th>اليوم (ساعة)</th><th>مع Gangahoria</th></tr>'+rows.map(function(r){return '<tr><td style="text-align:right;white-space:normal">'+r[0]+'</td><td>'+AR(Math.round(r[1]/6)/10)+'</td><td class="ok">'+AR(Math.round(r[2]/6)/10)+'</td></tr>'}).join("")+'</table></div>';
+  h+='<div style="text-align:center;margin-top:12px"><div class="big">'+AR(Math.round(saved))+' ساعة</div><div class="mu">توفير تقديري كل شهر، أي نحو '+AR(Math.round(saved/8))+' يوم عمل كامل</div></div></div>';
+  h+='<div class="card"><h2>ما تكسبه الشركة أيضاً</h2><div class="mu">• أرقام واحدة بين المشرف والإدارة والعميل، لا تتغير بعد الإرسال.<br>• العجز عن التعاقد يظهر في نفس اليوم، لا في آخر الشهر.<br>• الجزاءات تُخصم تلقائياً، فلا يضيع خصم ولا يُظلم فرد.<br>• ملف أداء لكل فرد جاهز عند أي قرار.<br>• المشرف لا يحتاج تدريباً: رابط واحد وأزرار عربية.</div></div>';
+  return h}
+
+/* who sees what */
+function vWho(){
+  var R=[["الفرد","كارت QR باسمه","لا شيء في التطبيق"],["المشرف","نموذج التمام لورديته فقط","يحدد الحاضر والغائب والنقاط ويرسل"],["مدير الموقع","كل بيانات موقعه","يعتمد التمام، الكشف، المذكرات، المستحقات"],["مدير العمليات","تقارير كل المواقع","التمام اليومي، العجز، كشف الشهر، ملف الأداء"],["صاحب الشركة","الصورة كاملة","تغطية التعاقد، الغياب، الجزاءات، التوفير"]];
+  return '<div class="card">'+info("كل دور يرى ما يحتاجه فقط. المرتبات والجزاءات لا تظهر للمشرف ولا للفرد، وبيانات كل موقع منفصلة عن غيره.")+'<h2>من يرى ماذا</h2><div class="wrap"><table class="who-t"><tr><th>الدور</th><th>يرى</th><th>يفعل</th></tr>'+R.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join("")+'</table></div></div>'}
+
+var VIEWS={today:vToday,form:vForm,month:vMonth,forms:vForms,pay:vPay,reports:vReports,perf:vPerf,me:vMe,owner:vOwner,benefit:vBenefit,who:vWho};
+function draw(){if(roleObj().tabs.indexOf(S.tab)<0)S.tab=roleObj().tabs[0];$("hsub").textContent=site().st.name+" · "+DN[DAYS[TI].getDay()]+" "+dstr(DAYS[TI]);drawRoles();drawNav();$("main").innerHTML=VIEWS[S.tab]()+'<div class="foot">تصميم خالد نجيب · عرض تجريبي لـ '+esc(CFG.coAr)+'</div>'}
+var q=new URLSearchParams(location.search),r0=q.get("role");if(r0&&ROLES.some(function(r){return r.id==r0})){S.role=r0}S.tab=roleObj().tabs[0];
+draw();
+</script>
+</body>
+</html>

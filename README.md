@@ -13,3 +13,4 @@ The API key is a Cloudflare Secret named `GEMINI_API_KEY`. It is never stored in
 - `worker/pages/dfs/` DFS Aviation Services demo pages, at `/dfs/`, `/dfs/website/` and `/dfs/chat/`
 - `worker/pages/wujha/` Wujha Development real estate WhatsApp demo, at `/wujha/` and `/wujha/chat/`
 - `worker/pages/adante/` Adanté Realty real estate WhatsApp demo, at `/adante/` and `/adante/chat/`
+- `worker/pages/anvil/`, `worker/pages/touch/`, `worker/pages/sina/` Arabic guard-roster demos (Gangahoria v273 features, sample data, nothing saved), at `/anvil/`, `/touch/`, `/sina/`

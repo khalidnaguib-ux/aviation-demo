@@ -17,6 +17,9 @@ import WUJHA_HOME from "../pages/wujha/index.html";
 import WUJHA_CHAT from "../pages/wujha/chat.html";
 import ADANTE_HOME from "../pages/adante/index.html";
 import ADANTE_CHAT from "../pages/adante/chat.html";
+import ANVIL_HOME from "../pages/anvil/index.html";
+import TOUCH_HOME from "../pages/touch/index.html";
+import SINA_HOME from "../pages/sina/index.html";
 
 // Quick models first. "minimal" is the lowest thinking setting these accept.
 const MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
@@ -290,9 +293,10 @@ const PAGES = {
   "/dfs/": DFS_HOME, "/dfs/website/": DFS_WEBSITE, "/dfs/chat/": DFS_CHAT,
   "/wujha/": WUJHA_HOME, "/wujha/chat/": WUJHA_CHAT,
   "/adante/": ADANTE_HOME, "/adante/chat/": ADANTE_CHAT,
+  "/anvil/": ANVIL_HOME, "/touch/": TOUCH_HOME, "/sina/": SINA_HOME,
   "/demo/": DEMO_HOME, "/demo/website/": DEMO_WEBSITE, "/demo/chat/": DEMO_CHAT
 };
-const isPagePath = p => ["/acr", "/dfs", "/demo", "/wujha", "/adante"].some(b => p === b || p.startsWith(b + "/"));
+const isPagePath = p => ["/acr", "/dfs", "/demo", "/wujha", "/adante", "/anvil", "/touch", "/sina"].some(b => p === b || p.startsWith(b + "/"));
 
 function page(request) {
   const url = new URL(request.url);

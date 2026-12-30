@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ACR website assistant · Concept demo</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14263a;--mut:#56687a;--line:#d5dee7;--acc:#0b5c8a;--accink:#fff;--soft:#e2eef6;--ban:#fff3d1;--banink:#5a4300}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1620;--card:#162330;--ink:#e8eff5;--mut:#9db0c1;--line:#2a3b4c;--acc:#5bb4e5;--accink:#06202f;--soft:#1d3345;--ban:#3a2f10;--banink:#ffe3a0}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none}
+#app{position:fixed;top:0;right:0;bottom:0;left:0;max-width:760px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+.banner{background:var(--ban);color:var(--banink);font-size:13px;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
+header{display:flex;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header svg{width:34px;height:34px;flex:none;color:var(--acc)}
+header .t{flex:1;min-width:0;margin:0 12px}
+h1{font-size:17px;line-height:1.3}
+header p{font-size:13px;color:var(--mut)}
+.pill{border:1px solid var(--line);background:none;border-radius:18px;padding:0 14px;height:44px}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column}
+.view.on{display:flex}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+.msg{max-width:84%;width:-webkit-fit-content;width:fit-content;padding:10px 14px;border-radius:16px;margin-bottom:10px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word}
+.msg.bot{background:var(--card);border:1px solid var(--line)}
+.msg.me{background:var(--acc);color:var(--accink);margin-left:auto}
+[dir=rtl] .msg.me{margin-left:0;margin-right:auto}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:b 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots span{animation:none}}
+.chips{display:flex;flex-wrap:wrap;margin:0 -4px}
+.chips button{margin:4px;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:22px;padding:9px 15px;min-height:44px;text-align:start}
+.bar{display:flex;padding:10px 12px;background:var(--card);border-top:1px solid var(--line)}
+.bar input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:22px;padding:0 16px;background:var(--bg)}
+.go{background:var(--acc);color:var(--accink);border:0;border-radius:22px;padding:0 18px;min-height:44px;font-weight:600}
+.bar .go{margin-inline-start:8px}
+button:disabled,input:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:16px;margin-bottom:3px}
+.card p,.card li{font-size:15px;color:var(--mut)}
+.card ul{padding-inline-start:20px;margin-top:4px}
+.card .ask{margin-top:10px;border:0;background:var(--soft);color:var(--ink);border-radius:20px;padding:0 16px;min-height:44px}
+h2{font-size:20px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+#leadform label{display:block;font-size:14px;font-weight:600;margin-top:10px}
+#leadform input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);margin-top:4px}
+#leadform .go{width:100%;margin-top:14px}
+.err{color:#c0262d;font-size:14px;margin-top:8px}
+@media (prefers-color-scheme:dark){.err{color:#ff9a9a}}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--mut);min-height:52px;font-size:14px;border-top:3px solid transparent}
+nav button[aria-selected=true]{color:var(--acc);font-weight:700;border-top-color:var(--acc)}
+#errbox{display:none;position:fixed;z-index:9;left:10px;right:10px;bottom:70px;background:#b3261e;color:#fff;font-size:13px;padding:10px 12px;border-radius:8px;word-wrap:break-word}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="errbox" role="alert"></div>
+<script>
+window.onerror=function(m,s,l){var b=document.getElementById("errbox");b.style.display="block";b.textContent="Script error: "+m+" (line "+l+")";};
+window.addEventListener("unhandledrejection",function(e){window.onerror(e.reason&&e.reason.message||String(e.reason),"","?");});
+</script>
+<div id="app">
+  <div class="banner">Concept demo by Khalid Naguib · not the official ACR app</div>
+  <header>
+    <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="17" cy="17" r="15"/><circle cx="17" cy="17" r="8"/><path d="M17 17 27 7"/><circle cx="17" cy="17" r="1.5" fill="currentColor"/></svg>
+    <div class="t"><h1 data-t="title"></h1><p data-t="tagline"></p></div>
+    <button class="pill" id="lang" type="button"></button>
+  </header>
+  <main>
+    <section class="view on" id="v-chat">
+      <div class="scroll" id="log" aria-live="polite"></div>
+      <form class="bar" id="bar" autocomplete="off"><input id="q" maxlength="600" enterkeyhint="send"><button class="go" id="send" data-t="send"></button></form>
+    </section>
+    <section class="view" id="v-services"><div class="scroll" id="services"></div></section>
+    <section class="view" id="v-training"><div class="scroll" id="training"></div></section>
+    <section class="view" id="v-leads"><div class="scroll" id="leads"></div></section>
+  </main>
+  <nav role="tablist">
+    <button role="tab" data-v="chat" data-t="tabChat"></button>
+    <button role="tab" data-v="services" data-t="tabServices"></button>
+    <button role="tab" data-v="training" data-t="tabTraining"></button>
+    <button role="tab" data-v="leads" data-t="tabLeads"></button>
+  </nav>
+</div>
+<script>
+(function(){
+"use strict";
+var WORKER_URL="/";
+var KEY="acr-demo-web-leads";
+var T={
+en:{title:"ACR services assistant",tagline:"Answers from ACR public website content",send:"Send",tabChat:"Assistant",tabServices:"Services",tabTraining:"Where we work",tabLeads:"Leads",other:"العربية",ph:"Type your question",
+hi:"Hello! I can answer questions about ACR air navigation services, consultancy and contact details. What would you like to know?",
+chips:["What services do you offer?","Can ACR run our airport's control tower?","How can I contact you?"],
+formT:"Before we continue",formP:"Please share your details so the team can follow up.",name:"Name",email:"Email",country:"Country",save:"Continue",bad:"Please fill in all three boxes with a valid email.",
+priv:"Demo only: details stay in this browser and appear in the Leads tab.",thanks:"Thank you, {n}. What else would you like to know?",
+fail:"Sorry, I can't answer right now. The team will follow up on your question.",ask:"Ask about this",askQ:"Tell me about: ",
+svcT:"Services",svcS:"Summarised from the ACR public website.",trT:"Where ACR works",trS:"Summarised from the ACR public website.",
+ldT:"Leads",ldS:"What the ACR team would see. Saved only in this browser.",asked:"Asked about",clear:"Clear leads and restart",sample:"Sample"},
+ar:{title:"مساعد خدمات ACR",tagline:"إجابات من محتوى موقع ACR العام",send:"إرسال",tabChat:"المساعد",tabServices:"الخدمات",tabTraining:"أين نعمل",tabLeads:"العملاء",other:"English",ph:"اكتب سؤالك",
+hi:"مرحباً! يمكنني الإجابة عن أسئلتك حول خدمات الملاحة الجوية والاستشارات لدى ACR وبيانات التواصل. ماذا تود أن تعرف؟",
+chips:["ما الخدمات التي تقدمونها؟","هل يمكن لـ ACR تشغيل برج المراقبة في مطارنا؟","كيف يمكنني التواصل معكم؟"],
+formT:"قبل أن نتابع",formP:"يرجى مشاركة بياناتك ليتمكن الفريق من المتابعة معك.",name:"الاسم",email:"البريد الإلكتروني",country:"الدولة",save:"متابعة",bad:"يرجى ملء الخانات الثلاث ببريد إلكتروني صحيح.",
+priv:"عرض تجريبي فقط: تبقى البيانات في هذا المتصفح وتظهر في تبويب العملاء.",thanks:"شكراً لك، {n}. ماذا تود أن تعرف أيضاً؟",
+fail:"عذراً، لا يمكنني الإجابة الآن. سيتابع الفريق سؤالك.",ask:"اسأل عن هذا",askQ:"أخبرني عن: ",
+svcT:"الخدمات",svcS:"ملخص من موقع ACR العام.",trT:"أين تعمل ACR",trS:"ملخص من موقع ACR العام.",
+ldT:"العملاء المحتملون",ldS:"ما سيراه فريق ACR. محفوظ في هذا المتصفح فقط.",asked:"سأل عن",clear:"مسح العملاء والبدء من جديد",sample:"مثال"}
+};
+var SERVICES=[
+{en:["ANS Provision","Lean, cost-efficient air traffic control and aerodrome flight information service at airports, with alerting and weather observation."],ar:["تقديم خدمات الملاحة الجوية","مراقبة جوية وخدمة معلومات طيران في المطارات بكفاءة وتكلفة مدروسة، مع خدمة الإنذار ورصد الطقس."]},
+{en:["Consultancy","Project management and oversight for aviation projects: stakeholders, safety, quality and risk, budgets, schedules and compliance."],ar:["الاستشارات","إدارة المشاريع والإشراف عليها في قطاع الطيران: الأطراف المعنية والسلامة والجودة والمخاطر والميزانيات والجداول والامتثال."]},
+{en:["ATM and CNS expertise","Air traffic management, CNS systems, ATC simulations, CNS/ATM modernisation and digital tower technologies."],ar:["خبرات إدارة الحركة الجوية وأنظمة CNS","إدارة الحركة الجوية وأنظمة الاتصالات والملاحة والمراقبة ومحاكاة المراقبة الجوية وتحديث الأنظمة وتقنيات الأبراج الرقمية."]},
+{en:["Digitalisation","Digital solutions for airports and airspace users, including Dronerequest for drone flight requests."],ar:["التحول الرقمي","حلول رقمية للمطارات ومستخدمي المجال الجوي، منها Dronerequest لطلبات رحلات الطائرات المسيّرة."]},
+{en:["New Airspace Users","Bringing drones and other new users into airports and airspace, with unmanned traffic management (UTM) expertise."],ar:["مستخدمو المجال الجوي الجدد","دمج الطائرات المسيّرة وغيرها من المستخدمين الجدد في المطارات والمجال الجوي، مع خبرة في إدارة الحركة غير المأهولة (UTM)."]},
+{en:["Training Services","Listed among ACR services. The team will share course details."],ar:["خدمات التدريب","ضمن خدمات ACR. سيشارك الفريق تفاصيل الدورات."]}];
+var TRAINING=[
+{en:["Qatar","ACR International LLC serves Qatar and the wider MENA region from Hamad International Airport, Doha."],ar:["قطر","تخدم شركة ACR International LLC قطر ومنطقة الشرق الأوسط وشمال أفريقيا من مطار حمد الدولي في الدوحة."]},
+{en:["United Arab Emirates","ACR International LLC FZ in Dubai supports projects in the UAE and across MENA."],ar:["الإمارات العربية المتحدة","تدعم شركة ACR International LLC FZ في دبي المشاريع في الإمارات وفي أنحاء المنطقة."]},
+{en:["Saudi Arabia","An ACR office in the Kingdom is coming soon, according to the website."],ar:["المملكة العربية السعودية","مكتب ACR في المملكة قادم قريباً، بحسب الموقع."]},
+{en:["Sweden","ACR Sweden operates 19 regional airports, including Stockholm Skavsta, Stockholm Västerås, Örebro and Ängelholm-Helsingborg."],ar:["السويد","تشغّل ACR Sweden تسعة عشر مطاراً إقليمياً، منها ستوكهولم سكافستا وستوكهولم فيستيروس وأوريبرو وإنغلهولم-هلسينغبوري."]},
+{en:["Germany and Switzerland","ACR Germany and ACR Switzerland bring ACR air navigation services to new markets in Europe."],ar:["ألمانيا وسويسرا","تقدّم ACR Germany وACR Switzerland خدمات الملاحة الجوية من ACR في أسواق أوروبية جديدة."]}];
+var SAMPLES=[
+{name:"[Demo] Sample Visitor A",email:"visitor.a@example.com",country:"Saudi Arabia",asked:["Can ACR provide tower services at a new regional airport?","Do you also advise on the transition?"]},
+{name:"[Demo] Sample Visitor B",email:"visitor.b@example.com",country:"Qatar",asked:["What does your drone integration work cover?"]}];
+var lang="en",msgs=[],lead=null,busy=false,needForm=false;
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function down(){var l=$("log");l.scrollTop=l.scrollHeight;}
+function bubble(who,txt){var b=el("div","msg "+who,txt);b.dir="auto";$("log").appendChild(b);down();return b;}
+function lock(){var off=busy||needForm;$("q").disabled=off;$("send").disabled=off;}
+function show(v){
+  var vs=document.querySelectorAll(".view"),i;for(i=0;i<vs.length;i++)vs[i].className="view"+(vs[i].id==="v-"+v?" on":"");
+  var bs=document.querySelectorAll("nav button");for(i=0;i<bs.length;i++)bs[i].setAttribute("aria-selected",bs[i].getAttribute("data-v")===v?"true":"false");
+  if(v==="leads")drawLeads();if(v==="chat")down();
+}
+function askAI(cb){
+  var done=false,ctrl=window.AbortController?new AbortController():null;
+  var timer=setTimeout(function(){fin(null);if(ctrl)ctrl.abort();},50000);
+  function fin(r){if(done)return;done=true;clearTimeout(timer);cb(r);}
+  fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"web",company:"acr",lang:lang,messages:msgs}),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(d){fin(d&&d.reply||null);},function(){fin(null);});
+}
+function send(text){
+  text=text.replace(/^\s+|\s+$/g,"");if(!text||busy||needForm)return;
+  var c=$("chips");if(c)c.parentNode.removeChild(c);
+  bubble("me",text);msgs.push({role:"user",text:text});$("q").value="";
+  if(lead){lead.asked.push(text);saveLead();}
+  busy=true;lock();
+  var w=el("div","msg bot dots");w.appendChild(el("span"));w.appendChild(el("span"));w.appendChild(el("span"));$("log").appendChild(w);down();
+  var session=msgs;
+  askAI(function(r){
+    if(session!==msgs)return;
+    w.parentNode.removeChild(w);busy=false;
+    var a=r||T[lang].fail;bubble("bot",a);msgs.push({role:"model",text:a});
+    if(!lead){needForm=true;form();}
+    lock();
+  });
+}
+function form(){
+  var t=T[lang],f=el("form","card");f.id="leadform";f.noValidate=true;
+  f.appendChild(el("h3","",t.formT));f.appendChild(el("p","",t.formP));
+  var ins={};
+  [["name","text","name"],["email","email","email"],["country","text","country-name"]].forEach(function(x){
+    var l=el("label","",t[x[0]]),i=el("input");i.type=x[1];i.autocomplete=x[2];i.maxLength=120;i.id="f-"+x[0];l.htmlFor=i.id;ins[x[0]]=i;f.appendChild(l);f.appendChild(i);});
+  var er=el("p","err");er.setAttribute("role","alert");f.appendChild(er);
+  f.appendChild(el("button","go",t.save));f.appendChild(el("p","note",t.priv));
+  f.onsubmit=function(e){e.preventDefault();
+    var n=ins.name.value.trim(),m=ins.email.value.trim(),c=ins.country.value.trim();
+    if(!n||!c||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent=T[lang].bad;return;}
+    lead={id:Date.now(),name:n,email:m,country:c,at:new Date().toISOString(),asked:msgs.filter(function(x){return x.role==="user";}).map(function(x){return x.text;})};
+    saveLead();needForm=false;f.parentNode.removeChild(f);lock();
+    var h=T[lang].thanks.replace("{n}",function(){return n;});bubble("bot",h);
+  };
+  $("log").appendChild(f);
+  var l=$("log"),prev=f.previousSibling;l.scrollTop=(prev||f).offsetTop-l.offsetTop-12;
+}
+function saveLead(){var a=load().filter(function(x){return x.id!==lead.id;});a.unshift(lead);store(a);}
+function drawLeads(){
+  var t=T[lang],b=$("leads");b.textContent="";b.appendChild(el("h2","",t.ldT));b.appendChild(el("p","sub",t.ldS));
+  load().concat(SAMPLES).forEach(function(x){
+    var c=el("div","card");c.appendChild(el("h3","",x.name));
+    c.appendChild(el("p","",x.email+" · "+x.country));
+    c.appendChild(el("p","",x.at?new Date(x.at).toLocaleString(lang==="ar"?"ar-AE":"en-GB"):t.sample));
+    var p=el("p","",t.asked+":");p.style.marginTop="8px";c.appendChild(p);
+    var u=el("ul");x.asked.forEach(function(q){var li=el("li","",q);li.dir="auto";u.appendChild(li);});c.appendChild(u);b.appendChild(c);});
+  var r=el("button","pill",t.clear);r.type="button";r.onclick=function(){store([]);restart();show("chat");};b.appendChild(r);
+}
+function list(id,h,s,items){
+  var b=$(id);b.textContent="";b.appendChild(el("h2","",h));b.appendChild(el("p","sub",s));
+  items.forEach(function(x){var c=el("div","card");c.appendChild(el("h3","",x[lang][0]));c.appendChild(el("p","",x[lang][1]));
+    var k=el("button","ask",T[lang].ask);k.type="button";k.onclick=function(){show("chat");if(needForm||busy)return;send(T[lang].askQ+x[lang][0]);};c.appendChild(k);b.appendChild(c);});
+}
+function restart(){
+  msgs=[];lead=null;busy=false;needForm=false;$("log").textContent="";
+  bubble("bot",T[lang].hi);
+  var c=el("div","chips");c.id="chips";T[lang].chips.forEach(function(q){var k=el("button","",q);k.type="button";k.onclick=function(){send(q);};c.appendChild(k);});$("log").appendChild(c);lock();
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  var a=document.querySelectorAll("[data-t]");for(var i=0;i<a.length;i++)a[i].textContent=T[l][a[i].getAttribute("data-t")];
+  $("lang").textContent=T[l].other;$("q").placeholder=T[l].ph;$("q").setAttribute("aria-label",T[l].ph);
+  list("services",T[l].svcT,T[l].svcS,SERVICES);list("training",T[l].trT,T[l].trS,TRAINING);
+  if(!msgs.length)restart();else if($("leadform")){$("leadform").parentNode.removeChild($("leadform"));form();}
+  if($("v-leads").className.indexOf("on")>0)drawLeads();
+}
+$("lang").onclick=function(){setLang(lang==="en"?"ar":"en");};
+$("bar").onsubmit=function(e){e.preventDefault();send($("q").value);};
+var ns=document.querySelectorAll("nav button");for(var i=0;i<ns.length;i++)ns[i].onclick=function(){show(this.getAttribute("data-v"));};
+setLang("en");show("chat");
+})();
+</script>
+</body>
+</html>

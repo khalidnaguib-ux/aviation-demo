@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ACR chat assistant · Concept demo</title>
+<style>
+:root{--bg:#e9e3d9;--page:#f3f5f4;--card:#fff;--ink:#14231f;--mut:#5a6b66;--line:#d6dedb;--head:#0a5a4c;--headink:#fff;--mine:#d8f5cc;--ban:#fff3d1;--banink:#5a4300;--acc:#0a6b59;--accink:#fff;--hot:#b3261e;--warm:#8a5200;--cold:#2b5d8c}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1512;--page:#0f1917;--card:#1c2926;--ink:#e6efec;--mut:#9fb2ac;--line:#2d3d39;--head:#14302a;--headink:#e6efec;--mine:#11503f;--ban:#3a2f10;--banink:#ffe3a0;--acc:#4cc9a8;--accink:#05231c;--hot:#ff9a92;--warm:#f5bd6a;--cold:#93c4f0}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none}
+#app{position:fixed;top:0;right:0;bottom:0;left:0;max-width:760px;margin:0 auto;display:flex;flex-direction:column;background:var(--page)}
+.banner{background:var(--ban);color:var(--banink);font-size:13px;text-align:center;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
+header{background:var(--head);color:var(--headink);display:flex;align-items:center;padding:10px 14px}
+header svg{width:40px;height:40px;flex:none}
+header .t{flex:1;min-width:0;margin:0 12px}
+h1{font-size:17px;line-height:1.3}
+header p{font-size:13px;opacity:.9}
+header button{border:1px solid currentColor;background:none;color:inherit;border-radius:20px;height:44px;padding:0 14px;font-size:14px}
+.tabs{display:flex;background:var(--head);color:var(--headink)}
+.tabs button{flex:1;border:0;background:none;color:inherit;min-height:46px;border-bottom:3px solid transparent;opacity:.85}
+.tabs button[aria-selected=true]{border-bottom-color:currentColor;font-weight:700;opacity:1}
+main{flex:1;min-height:0;position:relative}
+.view{position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column}
+.view.on{display:flex}
+#v-chat{background:var(--bg)}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px}
+.sys{background:var(--ban);color:var(--banink);font-size:13px;text-align:center;border-radius:8px;padding:8px 12px;margin:0 auto 12px;max-width:92%}
+.msg{max-width:82%;width:-webkit-fit-content;width:fit-content;padding:7px 10px 5px;border-radius:10px;margin-bottom:8px;background:var(--card)}
+.msg.me{background:var(--mine);margin-left:auto}
+.msg div{white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word}
+.msg small{display:block;text-align:right;font-size:11px;color:var(--mut)}
+.dots{padding:12px 14px}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:b 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots span{animation:none}}
+.bar{display:flex;padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.bar input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:23px;padding:0 16px;background:var(--card)}
+.bar button{margin-left:8px;border:0;border-radius:23px;min-width:46px;height:46px;padding:0 18px;background:var(--acc);color:var(--accink);font-weight:600}
+button:disabled,input:disabled{opacity:.55}
+h2{font-size:17px;margin:14px 0 8px}
+.sub{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.top{display:flex;align-items:flex-start}
+.top h3{flex:1;min-width:0;font-size:16px}
+.tag{font-size:13px;font-weight:700;border:1px solid currentColor;border-radius:12px;padding:1px 10px;margin-left:8px}
+.Hot{color:var(--hot)}.Warm{color:var(--warm)}.Cold{color:var(--cold)}
+.card p{font-size:14px;color:var(--mut);word-wrap:break-word;overflow-wrap:break-word}
+.card p.s{color:var(--ink);font-size:15px;margin:8px 0 6px}
+.card ul{padding-left:20px;font-size:14px}
+#errbox{display:none;position:fixed;z-index:9;left:10px;right:10px;bottom:70px;background:#b3261e;color:#fff;font-size:13px;padding:10px 12px;border-radius:8px;word-wrap:break-word}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="errbox" role="alert"></div>
+<script>
+window.onerror=function(m,s,l){var b=document.getElementById("errbox");b.style.display="block";b.textContent="Script error: "+m+" (line "+l+")";};
+window.addEventListener("unhandledrejection",function(e){window.onerror(e.reason&&e.reason.message||String(e.reason),"","?");});
+</script>
+<div id="app">
+  <div class="banner">Concept demo by Khalid Naguib · not the official ACR app</div>
+  <header>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff" fill-opacity=".18"/><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="5"/><path d="M20 20 28 12"/></g></svg>
+    <div class="t"><h1>ACR assistant</h1><p>Automated demo assistant</p></div>
+    <button type="button" id="new">New client</button>
+  </header>
+  <div class="tabs" role="tablist"><button role="tab" data-v="chat">Chat</button><button role="tab" data-v="team">Team view</button></div>
+  <main>
+    <section class="view on" id="v-chat">
+      <div class="scroll" id="log" aria-live="polite"></div>
+      <form class="bar" id="bar" autocomplete="off"><input id="q" maxlength="600" placeholder="Message" aria-label="Message" enterkeyhint="send"><button id="send">Send</button></form>
+    </section>
+    <section class="view" id="v-team"><div class="scroll" id="team"></div></section>
+  </main>
+</div>
+<script>
+(function(){
+"use strict";
+var WORKER_URL="/";
+var KEY="acr-demo-chat-clients",PHONE="+971 50 000 0000";
+var TEAMS=["Air traffic services","Consultancy","Training","Digital and drones","General"];
+var HI="Hello! I can help with ACR air traffic services, consultancy and new airspace users. How can I help you today?";
+var FAIL="Sorry, I can't answer right now. The team will follow up on your message.";
+var SAMPLES=[
+{name:"[Demo] Sample Client A",email:"client.a@example.com",phone:"+971 50 000 0001",team:"Air traffic services",temperature:"Hot",summary:"Airport operator wants ACR to take over tower control at a regional airport and asks for a proposal.",requests:["Tower (ATC) services proposal","Transition plan"]},
+{name:"[Demo] Sample Client B",email:"client.b@example.com",phone:"+971 50 000 0002",team:"Consultancy",temperature:"Warm",summary:"Authority asking about project oversight for a CNS/ATM modernisation programme.",requests:["Project oversight","CNS/ATM modernisation"]},
+{name:"[Demo] Sample Client C",email:"client.c@example.com",phone:"+971 50 000 0003",team:"Digital and drones",temperature:"Warm",summary:"Airport exploring how to handle drone flight requests near its airspace.",requests:["Drone integration","Dronerequest"]},
+{name:"[Demo] Sample Client D",email:"client.d@example.com",phone:"+971 50 000 0004",team:"General",temperature:"Cold",summary:"General question about where ACR works.",requests:["Company information"]}];
+var msgs=[],client=null,busy=false;
+function $(id){return document.getElementById(id);}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[];}catch(e){return [];}}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function two(n){return (n<10?"0":"")+n;}
+function down(){var l=$("log");l.scrollTop=l.scrollHeight;}
+function bubble(me,txt){var b=el("div","msg"+(me?" me":"")),d=el("div","",txt),n=new Date();d.dir="auto";b.appendChild(d);b.appendChild(el("small","",two(n.getHours())+":"+two(n.getMinutes())));$("log").appendChild(b);down();}
+function show(v){
+  var i,vs=document.querySelectorAll(".view");for(i=0;i<vs.length;i++)vs[i].className="view"+(vs[i].id==="v-"+v?" on":"");
+  var bs=document.querySelectorAll(".tabs button");for(i=0;i<bs.length;i++)bs[i].setAttribute("aria-selected",bs[i].getAttribute("data-v")===v?"true":"false");
+  if(v==="team")draw();else down();
+}
+function lock(){$("q").disabled=busy;$("send").disabled=busy;}
+function askAI(cb){
+  var done=false,ctrl=window.AbortController?new AbortController():null;
+  var timer=setTimeout(function(){fin(null);if(ctrl)ctrl.abort();},50000);
+  function fin(r){if(done)return;done=true;clearTimeout(timer);cb(r);}
+  fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"wa",company:"acr",messages:msgs}),signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(d){fin(d&&d.reply?d:null);},function(){fin(null);});
+}
+function saveClient(){var a=load().filter(function(x){return x.id!==client.id;});a.unshift(client);store(a);}
+function send(t){
+  t=t.replace(/^\s+|\s+$/g,"");if(!t||busy)return;
+  bubble(true,t);msgs.push({role:"user",text:t});$("q").value="";
+  if(!client)client={id:Date.now(),name:"",email:"",phone:PHONE,team:"General",temperature:"Cold",summary:"",requests:[]};
+  client.at=new Date().toISOString();client.last=t;saveClient();
+  busy=true;lock();
+  var w=el("div","msg dots");w.appendChild(el("span"));w.appendChild(el("span"));w.appendChild(el("span"));$("log").appendChild(w);down();
+  var session=msgs;
+  askAI(function(d){
+    if(session!==msgs)return;
+    w.parentNode.removeChild(w);busy=false;lock();
+    var a=d?d.reply:FAIL;bubble(false,a);msgs.push({role:"model",text:a});
+    if(d){
+      client.name=d.name||client.name;client.email=d.email||client.email;
+      if(TEAMS.indexOf(d.team)>=0)client.team=d.team;
+      if(["Hot","Warm","Cold"].indexOf(d.temperature)>=0)client.temperature=d.temperature;
+      client.summary=d.summary||client.summary;
+      if(d.requests&&d.requests.length)client.requests=d.requests;
+      saveClient();
+    }
+  });
+}
+function draw(){
+  var b=$("team"),all=load().concat(SAMPLES),rank={Hot:0,Warm:1,Cold:2};b.textContent="";
+  b.appendChild(el("p","sub","What the ACR team would see. Real chats are saved only in this browser."));
+  TEAMS.forEach(function(team){
+    var g=all.filter(function(x){return x.team===team;}).sort(function(x,y){return rank[x.temperature]-rank[y.temperature];});
+    if(!g.length)return;
+    b.appendChild(el("h2","",team+" ("+g.length+")"));
+    g.forEach(function(x){
+      var c=el("div","card"),h=el("div","top");h.appendChild(el("h3","",x.name||"Name not given yet"));h.appendChild(el("span","tag "+x.temperature,x.temperature));c.appendChild(h);
+      c.appendChild(el("p","",(x.email||"Email not given yet")+" · "+x.phone));
+      var s=el("p","s",x.summary||x.last||"");s.dir="auto";c.appendChild(s);
+      var u=el("ul");x.requests.forEach(function(r){u.appendChild(el("li","",r));});c.appendChild(u);b.appendChild(c);
+    });
+  });
+  if(load().length){var r=el("button","","Clear saved chats");r.type="button";r.style.cssText="border:1px solid var(--line);background:none;border-radius:20px;min-height:44px;padding:0 16px";r.onclick=function(){store([]);restart();draw();};b.appendChild(r);}
+}
+function restart(){msgs=[];client=null;busy=false;lock();$("log").textContent="";
+  $("log").appendChild(el("div","sys","Demo note: on WhatsApp the client's phone number is shared automatically. Made-up number for this demo: "+PHONE+". Please use a made-up name and email too."));bubble(false,HI);}
+$("new").onclick=function(){restart();show("chat");};
+$("bar").onsubmit=function(e){e.preventDefault();send($("q").value);};
+var ns=document.querySelectorAll(".tabs button");for(var i=0;i<ns.length;i++)ns[i].onclick=function(){show(this.getAttribute("data-v"));};
+restart();show("chat");
+})();
+</script>
+</body>
+</html>

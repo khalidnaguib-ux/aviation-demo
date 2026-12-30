@@ -9,3 +9,9 @@ keep_vars = true
 [vars]
 ALLOWED_ORIGIN = "https://khalidnaguib-ux.github.io"
 # GEMINI_API_KEY is a Secret set in the Cloudflare dashboard. Never write it here.
+
+# Demo pages are bundled as text.
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
